@@ -53,12 +53,23 @@
       padding: 8px 0;
       font: 700 38px/1.2 'Philosopher', Georgia, serif;
     }
+    .studio-mark {
+      position: relative;
+      display: block;
+      width: 110px;
+      margin: 14px auto 22px;
+    }
     .studio-logo {
       display: block;
-      width: min(100%, 240px);
+      width: 100%;
       height: auto;
-      margin: 14px auto 22px;
       filter: invert(94%) sepia(9%) saturate(373%) hue-rotate(348deg) brightness(101%) contrast(90%);
+    }
+    .studio-logo-gold {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 47% 0 0);
+      filter: brightness(0) saturate(100%) invert(69%) sepia(46%) saturate(500%) hue-rotate(6deg) brightness(92%) contrast(88%);
     }
     .intro, .link, .save {
       border: 1px solid rgba(242,237,228,.16);
@@ -149,7 +160,10 @@
     <header class="intro">
       <p class="eyebrow">Let’s connect</p>
       <h1>Emanuel Renis</h1>
-      <img class="studio-logo" src="artivum-studio-logo.png" alt="Artivum Studio" width="1920" height="204">
+      <span class="studio-mark">
+        <img class="studio-logo" src="artivum-studio-logo.png" alt="Artivum Studio" width="1920" height="204">
+        <img class="studio-logo studio-logo-gold" src="artivum-studio-logo.png" alt="" aria-hidden="true" width="1920" height="204">
+      </span>
       <p class="description">Design, Branding, Web,<br>Prozesse &amp; AI.<br>Aus einer Begegnung wird eine Idee.</p>
     </header>
     <a class="save" href="artivum.vcf" download="Artivum-Emanuel-Renis.vcf">
