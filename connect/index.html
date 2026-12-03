@@ -28,30 +28,51 @@
       background: var(--bg);
       color: var(--cream);
       font: 400 16px/1.6 'Spectral', Georgia, serif;
+      isolation: isolate;
     }
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       z-index: -1;
-      background-image: linear-gradient(rgba(201,168,76,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,168,76,.035) 1px, transparent 1px);
-      background-size: 80px 80px;
+      background:
+        radial-gradient(ellipse at 5% 14%, rgba(201,168,76,.22), transparent 49%),
+        radial-gradient(ellipse at 96% 65%, rgba(122,96,40,.25), transparent 48%),
+        linear-gradient(rgba(201,168,76,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.025) 1px, transparent 1px);
+      background-size: auto, auto, 80px 80px, 80px 80px;
       pointer-events: none;
     }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
-    .page { width: min(100% - 48px, 440px); margin: 0 auto; padding: 38px 0 24px; }
+    .page { width: min(100% - 32px, 460px); margin: 0 auto; padding: 32px 0 24px; }
     .brand {
       display: block;
       width: fit-content;
-      margin: 0 auto;
+      margin: 0 auto 30px;
       font: 700 20px/1.2 'Philosopher', Georgia, serif;
       letter-spacing: .3em;
       padding-left: .3em;
       text-transform: uppercase;
     }
-    .intro { padding: 48px 0 30px; text-align: center; }
+    .intro, .link, .save {
+      border: 1px solid rgba(242,237,228,.16);
+      box-shadow: inset 0 1px 0 rgba(242,237,228,.14),
+        inset 0 -1px 0 rgba(201,168,76,.05), 0 12px 32px rgba(0,0,0,.18);
+      background: rgba(35,30,20,.78);
+    }
+    @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
+      .intro, .link {
+        background: linear-gradient(135deg, rgba(242,237,228,.09), rgba(242,237,228,.025));
+        -webkit-backdrop-filter: blur(24px) saturate(135%);
+        backdrop-filter: blur(24px) saturate(135%);
+      }
+    }
+    .intro {
+      padding: 34px 18px 30px;
+      border-radius: 34px;
+      text-align: center;
+    }
     .eyebrow {
       margin: 0 0 15px;
       color: var(--gold);
@@ -59,7 +80,7 @@
       letter-spacing: .3em;
       text-transform: uppercase;
     }
-    h1 { margin: 0; font: 700 clamp(38px, 9vw, 48px)/1.15 'Philosopher', Georgia, serif; }
+    h1 { margin: 0; font: 700 clamp(34px, 8.5vw, 48px)/1.15 'Philosopher', Georgia, serif; }
     .studio { margin: 9px 0 19px; color: var(--gold); font-size: 17px; }
     .description { max-width: 290px; margin: 0 auto; color: var(--muted); line-height: 1.7; }
     .save {
@@ -67,34 +88,54 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 62px;
-      padding: 17px 22px;
-      background: var(--gold);
+      min-height: 64px;
+      margin-top: 16px;
+      padding: 16px 21px;
+      border-color: rgba(201,168,76,.6);
+      border-radius: 24px;
+      background: linear-gradient(130deg, #ddc16f, #c9a84c 55%, #ae8b38);
       color: var(--bg);
       font: 700 16px/1.4 'Philosopher', Georgia, serif;
-      transition: background .2s ease;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .save:hover { background: #e0bf63; }
-    .links { margin-top: 20px; border-top: 1px solid var(--line); }
+    .save:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 28px rgba(201,168,76,.15);
+    }
+    .links { display: grid; gap: 12px; margin-top: 20px; }
     .link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 73px;
-      gap: 16px;
-      padding: 14px 4px;
-      border-bottom: 1px solid var(--line);
-      transition: color .2s ease, padding .2s ease;
+      min-height: 80px;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 26px;
+      transition: transform .2s ease, border-color .2s ease;
     }
-    .link:hover { color: var(--gold); padding-left: 10px; }
+    .link > span:first-child { min-width: 0; }
+    .link:hover { transform: translateY(-2px); border-color: rgba(201,168,76,.5); }
     .label { display: block; font-size: 17px; }
-    .detail { display: block; color: var(--muted); font-size: 13px; }
-    .arrow { color: var(--gold); font: 400 22px/1 Georgia, serif; }
-    footer { display: flex; justify-content: center; gap: 26px; padding-top: 32px; }
-    footer a { color: var(--muted); font-size: 12px; }
+    .detail { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .arrow, .save > span:last-child {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(201,168,76,.25);
+      border-radius: 50%;
+      color: var(--gold);
+      font: 400 20px/1 Georgia, serif;
+      background: rgba(201,168,76,.06);
+      box-shadow: inset 0 1px 0 rgba(242,237,228,.08);
+    }
+    .save > span:last-child { color: var(--bg); border-color: rgba(10,9,6,.2); background: rgba(242,237,228,.15); }
+    footer { display: flex; justify-content: center; gap: 26px; padding-top: 28px; }
+    footer a { color: var(--muted); font-size: 12px; padding: 8px 0; }
     footer a:hover { color: var(--gold); }
-    @media (min-width: 700px) { .page { padding-top: 56px; } .intro { padding-top: 58px; } }
-    @media (prefers-reduced-motion: reduce) { a { transition: none !important; } }
+    @media (min-width: 700px) { .page { padding-top: 48px; } }
+    @media (prefers-reduced-motion: reduce) { a { transition: none !important; } .link:hover, .save:hover { transform: none; } }
   </style>
 </head>
 <body>
