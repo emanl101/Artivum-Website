@@ -7,28 +7,29 @@
   <meta name="description" content="Verbinde dich mit Emanuel Renis und Artivum Studio. Kontakt speichern, anrufen oder gemeinsam ein Projekt starten.">
   <title>Connect – Artivum Studio</title>
   <link rel="canonical" href="https://artivum.de/connect/">
-  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="https://artivum.de/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Spectral:wght@300;400&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       color-scheme: dark;
       --bg: #0a0906;
-      --cream: #f2ede4;
       --gold: #c9a84c;
+      --gold-dim: #7a6028;
+      --cream: #f2ede4;
       --muted: #b0a797;
-      --line: rgba(201, 168, 76, .23);
+      --serif: 'Philosopher', Georgia, serif;
+      --light: 'Spectral', Georgia, serif;
     }
-    html { background-color: #0a0906; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0;
       min-height: 100vh;
       min-height: 100svh;
-      background: #0a0906;
+      background: var(--bg);
       color: var(--cream);
-      font: 400 16px/1.6 'Spectral', Georgia, serif;
+      font: 300 16px/1.6 var(--light);
       isolation: isolate;
     }
     body::before {
@@ -36,13 +37,11 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse at 5% 14%, rgba(201,168,76,.22), transparent 49%),
-        radial-gradient(ellipse at 96% 65%, rgba(122,96,40,.25), transparent 48%),
-        linear-gradient(rgba(201,168,76,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,168,76,.025) 1px, transparent 1px);
-      background-size: auto, auto, 80px 80px, 80px 80px;
+        radial-gradient(ellipse at 50% 0, rgba(201,168,76,.10), transparent 55%),
+        linear-gradient(rgba(201,168,76,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.035) 1px, transparent 1px);
+      background-size: auto, 60px 60px, 60px 60px;
       pointer-events: none;
     }
     @media (hover: none) and (pointer: coarse) {
@@ -52,24 +51,35 @@
       }
     }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
     .page {
-      width: min(calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 460px);
+      width: min(calc(100% - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), 392px);
       margin: 0 auto;
-      padding: calc(32px + env(safe-area-inset-top, 0px)) 0 calc(24px + env(safe-area-inset-bottom, 0px));
+      padding: calc(44px + env(safe-area-inset-top, 0px)) 0 calc(32px + env(safe-area-inset-bottom, 0px));
     }
     .brand {
       display: block;
       width: fit-content;
-      margin: 0 auto 30px;
-      padding: 8px 0;
-      font: 700 38px/1.2 'Philosopher', Georgia, serif;
+      margin: 0 auto 46px;
+      padding-left: .3em;
+      font: 700 38px/1.2 var(--serif);
+      letter-spacing: .3em;
+      text-transform: uppercase;
     }
+    .intro { text-align: center; }
+    .eyebrow {
+      margin-bottom: 20px;
+      font-size: 10px;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 { font: 700 clamp(34px, 8.5vw, 46px)/1.1 var(--serif); }
     .studio-mark {
       position: relative;
       display: block;
       width: 110px;
-      margin: 14px auto 22px;
+      margin: 18px auto 25px;
     }
     .studio-logo {
       display: block;
@@ -83,92 +93,61 @@
       clip-path: inset(0 47% 0 0);
       filter: brightness(0) saturate(100%) invert(69%) sepia(46%) saturate(500%) hue-rotate(6deg) brightness(92%) contrast(88%);
     }
-    .intro, .link, .save {
-      border: 1px solid rgba(242,237,228,.16);
-      box-shadow: inset 0 1px 0 rgba(242,237,228,.14),
-        inset 0 -1px 0 rgba(201,168,76,.05), 0 12px 32px rgba(0,0,0,.18);
-      background: rgba(35,30,20,.78);
-    }
-    @supports ((backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px))) {
-      .intro, .link {
-        background: linear-gradient(135deg, rgba(242,237,228,.09), rgba(242,237,228,.025));
-        -webkit-backdrop-filter: blur(24px) saturate(135%);
-        backdrop-filter: blur(24px) saturate(135%);
-      }
-    }
-    .intro {
-      padding: 34px 18px 30px;
-      border-radius: 34px;
-      text-align: center;
-    }
-    .eyebrow {
-      margin: 0 0 15px;
-      color: var(--gold);
-      font-size: 11px;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font: 700 clamp(34px, 8.5vw, 48px)/1.15 'Philosopher', Georgia, serif; }
-
-    .description { max-width: 290px; margin: 0 auto; color: var(--muted); line-height: 1.7; }
+    .description { max-width: 320px; margin: 0 auto; color: var(--muted); line-height: 1.85; font-size: 15px; }
     .save {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 64px;
-      margin-top: 16px;
-      padding: 16px 21px;
-      border-color: rgba(201,168,76,.6);
-      border-radius: 24px;
-      background: linear-gradient(130deg, #ddc16f, #c9a84c 55%, #ae8b38);
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 60px;
+      margin-top: 34px;
+      padding: 18px 12px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
       color: var(--bg);
-      font: 700 16px/1.4 'Philosopher', Georgia, serif;
-      transition: transform .2s ease, box-shadow .2s ease;
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      transition: background .3s ease, color .3s ease;
     }
-    .save:hover {
-      transform: translateY(-2px);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 28px rgba(201,168,76,.15);
-    }
-    .links { display: grid; gap: 12px; margin-top: 20px; }
+    .save:hover, .save:active { background: transparent; color: var(--gold); }
+    .save > span:last-child { display: flex; align-items: center; flex-shrink: 0; }
+    .links { display: flex; flex-direction: column; border-top: 1px solid rgba(201,168,76,.16); margin-top: 24px; }
     .link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 80px;
-      gap: 12px;
-      padding: 14px 18px;
-      border-radius: 26px;
-      transition: transform .2s ease, border-color .2s ease;
+      gap: 16px;
+      min-height: 84px;
+      padding: 19px 3px;
+      border-bottom: 1px solid rgba(201,168,76,.16);
+      transition: color .3s ease, padding-left .3s ease;
     }
+    .link:hover, .link:active { color: var(--gold); padding-left: 10px; }
     .link > span:first-child { min-width: 0; }
-    .link:hover { transform: translateY(-2px); border-color: rgba(201,168,76,.5); }
-    .label { display: block; font-size: 17px; }
-    .detail { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-    .arrow, .save > span:last-child {
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(201,168,76,.25);
-      border-radius: 50%;
-      color: var(--gold);
-      font: 400 20px/1 Georgia, serif;
-      background: rgba(201,168,76,.06);
-      box-shadow: inset 0 1px 0 rgba(242,237,228,.08);
-    }
-    .save > span:last-child { color: var(--bg); border-color: rgba(10,9,6,.2); background: rgba(242,237,228,.15); }
-    footer { display: flex; justify-content: center; gap: 26px; padding-top: 28px; }
-    footer a { color: var(--muted); font-size: 12px; padding: 8px 0; }
+    .label { display: block; font-size: 10px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); }
+    .detail { display: block; margin-top: 3px; font-size: 16px; overflow-wrap: anywhere; }
+    .arrow { display: flex; align-items: center; color: var(--gold); opacity: .6; transition: opacity .3s ease, transform .3s ease; }
+    .link:hover .arrow { opacity: 1; transform: translateX(4px); }
+    footer { display: flex; justify-content: center; gap: 26px; padding-top: 32px; }
+    footer a { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 0; }
     footer a:hover { color: var(--gold); }
-    @media (min-width: 700px) { .page { padding-top: calc(48px + env(safe-area-inset-top, 0px)); } }
-    @media (prefers-reduced-motion: reduce) { a { transition: none !important; } .link:hover, .save:hover { transform: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand, .intro, .save, .links, footer { animation: appear .7s ease both; }
+      .intro { animation-delay: .08s; }
+      .save { animation-delay: .16s; }
+      .links { animation-delay: .24s; }
+      footer { animation-delay: .3s; }
+      @keyframes appear { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    }
+    @media (prefers-reduced-motion: reduce) { a, .arrow { transition: none; } }
   </style>
 </head>
 <body>
   <main class="page">
-    <a class="brand" href="/" aria-label="Artivum Startseite">Artivum</a>
+    <a class="brand" href="https://artivum.de/" aria-label="Artivum Startseite">Artivum</a>
     <header class="intro">
       <p class="eyebrow">Let’s connect</p>
       <h1>Emanuel Renis</h1>
@@ -178,7 +157,7 @@
       </span>
       <p class="description">Design, Branding, Web,<br>Prozesse &amp; AI.<br>Aus einer Begegnung wird eine Idee.</p>
     </header>
-    <a class="save" href="artivum.vcf" download="Artivum-Emanuel-Renis.vcf">
+    <a class="save" href="https://artivum.de/connect/artivum.vcf" download="Artivum-Emanuel-Renis.vcf">
       <span>Kontakt speichern</span><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span>
     </a>
     <nav class="links" aria-label="Kontakt, Projekte und Social Media">
@@ -194,19 +173,21 @@
         <span><span class="label">Instagram</span><span class="detail">@artivum</span></span>
         <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
       </a>
-      <a class="link" href="/#projekte">
+      <a class="link" href="https://artivum.de/#projekte">
         <span><span class="label">Projekte ansehen</span><span class="detail">Ausgewählte Arbeiten</span></span>
         <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
       </a>
-      <a class="link" href="/">
+      <a class="link" href="https://artivum.de/">
         <span><span class="label">Website entdecken</span><span class="detail">Projekte &amp; Studio</span></span>
         <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
       </a>
     </nav>
     <footer>
-      <a href="/impressum.html">Impressum</a>
-      <a href="/datenschutz.html">Datenschutz</a>
+      <a href="https://artivum.de/impressum.html">Impressum</a>
+      <a href="https://artivum.de/datenschutz.html">Datenschutz</a>
     </footer>
   </main>
 </body>
 </html>
+
+
