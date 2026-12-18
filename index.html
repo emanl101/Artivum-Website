@@ -463,7 +463,11 @@ hb.addEventListener('click', () => {
   setMenuOpen(hb.getAttribute('aria-expanded') !== 'true');
 });
 menuLinks.forEach(link => {
-  link.addEventListener('click', () => setMenuOpen(false));
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    window.location.hash = link.hash;
+    setMenuOpen(false);
+  });
 });
 document.addEventListener('keydown', event => {
   if (hb.getAttribute('aria-expanded') !== 'true') return;
