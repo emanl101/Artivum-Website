@@ -416,7 +416,6 @@ footer{padding:3rem var(--pad);border-top:1px solid rgba(201,168,76,.08);display
     <form class="fgold rv" onsubmit="prepareContactEmail(event)" aria-describedby="contact-help contact-privacy">
       <p class="contact-note" id="contact-help">Dieses Formular bereitet eine E-Mail in deinem E-Mail-Programm vor. Dort kannst du sie prüfen und absenden. Mit * markierte Felder sind Pflichtfelder.</p>
       <div class="fg"><label class="fl" for="fn">Name (optional)</label><input class="fi" id="fn" name="name" type="text" autocomplete="name" placeholder="Dein Name"></div>
-      <div class="fg"><label class="fl" for="fe">E-Mail *</label><input class="fi" id="fe" name="email" type="email" autocomplete="email" required placeholder="deine@email.de"></div>
       <div class="fg"><label class="fl" for="fm">Nachricht *</label><textarea class="fta" id="fm" name="message" required placeholder="Erzähl mir von deinem Vorhaben…"></textarea></div>
       <p class="contact-note" id="contact-privacy">Informationen zur Verarbeitung deiner Angaben findest du in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       <button type="submit" class="fsend"><s>E-Mail vorbereiten ↗</s></button>
@@ -468,10 +467,9 @@ rvs.forEach(r=>obs.observe(r));
 function prepareContactEmail(event) {
   event.preventDefault();
   const name = document.getElementById('fn').value.trim();
-  const email = document.getElementById('fe').value.trim();
   const message = document.getElementById('fm').value.trim();
   const subject = encodeURIComponent('Kontaktanfrage – Artivum');
-  const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
+  const body = encodeURIComponent(`Name: ${name}\n\n${message}`);
   document.getElementById('contact-status').hidden = false;
   window.location.href = `mailto:kontakt@artivum.de?subject=${subject}&body=${body}`;
 }
