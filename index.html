@@ -170,7 +170,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.8rem var(--pad);di
 .fsend:hover::before{transform:scaleX(1)}
 .fsend:hover{color:var(--bg)}
 .fsend s{position:relative;z-index:1;text-decoration:none}
-.ok{display:none;font-size:.75rem;letter-spacing:.15em;color:var(--gold);font-style:italic}
+.contact-note{font-size:.9rem;line-height:1.75;color:#b0a797}
+.contact-note a{color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+.contact-note a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.contact-status[hidden]{display:none}
 
 /* FOOTER */
 footer{padding:3rem var(--pad);border-top:1px solid rgba(201,168,76,.08);display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
@@ -410,12 +413,14 @@ footer{padding:3rem var(--pad);border-top:1px solid rgba(201,168,76,.08);display
         <a href="https://www.instagram.com/artivum/" target="_blank" rel="noopener" class="clink">@artivum auf Instagram <span class="clink-ar">→</span></a>
       </div>
     </div>
-    <form class="fgold rv" onsubmit="hf(event)">
-      <div class="fg"><label class="fl" for="fn">Name</label><input class="fi" id="fn" type="text" required placeholder="Dein Name"></div>
-      <div class="fg"><label class="fl" for="fe">E-Mail</label><input class="fi" id="fe" type="email" required placeholder="deine@email.de"></div>
-      <div class="fg"><label class="fl" for="fm">Nachricht</label><textarea class="fta" id="fm" required placeholder="Erzähl mir von deinem Vorhaben…"></textarea></div>
-      <button type="submit" class="fsend"><s>Senden ↗</s></button>
-      <p class="ok" id="ok">Nachricht gesendet — wir melden uns bald.</p>
+    <form class="fgold rv" onsubmit="prepareContactEmail(event)" aria-describedby="contact-help contact-privacy">
+      <p class="contact-note" id="contact-help">Dieses Formular bereitet eine E-Mail in deinem E-Mail-Programm vor. Dort kannst du sie prüfen und absenden. Mit * markierte Felder sind Pflichtfelder.</p>
+      <div class="fg"><label class="fl" for="fn">Name (optional)</label><input class="fi" id="fn" name="name" type="text" autocomplete="name" placeholder="Dein Name"></div>
+      <div class="fg"><label class="fl" for="fe">E-Mail *</label><input class="fi" id="fe" name="email" type="email" autocomplete="email" required placeholder="deine@email.de"></div>
+      <div class="fg"><label class="fl" for="fm">Nachricht *</label><textarea class="fta" id="fm" name="message" required placeholder="Erzähl mir von deinem Vorhaben…"></textarea></div>
+      <p class="contact-note" id="contact-privacy">Informationen zur Verarbeitung deiner Angaben findest du in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <button type="submit" class="fsend"><s>E-Mail vorbereiten ↗</s></button>
+      <p class="contact-note contact-status" id="contact-status" role="status" hidden>Bitte sende die vorbereitete Nachricht in deinem E-Mail-Programm ab. Falls sich kein Programm öffnet, schreibe direkt an <a href="mailto:kontakt@artivum.de">kontakt@artivum.de</a>.</p>
     </form>
   </div>
 </section>
@@ -460,11 +465,15 @@ document.addEventListener('keydown', event => {
 const rvs=document.querySelectorAll('.rv');
 const obs=new IntersectionObserver(entries=>entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);obs.unobserve(e.target)}}),{threshold:.1});
 rvs.forEach(r=>obs.observe(r));
-function hf(e){
-  e.preventDefault();
-  const n=document.getElementById('fn').value,em=document.getElementById('fe').value,m=document.getElementById('fm').value;
-  window.location.href=`mailto:kontakt@artivum.de?subject=${encodeURIComponent('Kontaktanfrage – Artivum')}&body=${encodeURIComponent(`Name: ${n}\nE-Mail: ${em}\n\n${m}`)}`;
-  document.getElementById('ok').style.display='block';
+function prepareContactEmail(event) {
+  event.preventDefault();
+  const name = document.getElementById('fn').value.trim();
+  const email = document.getElementById('fe').value.trim();
+  const message = document.getElementById('fm').value.trim();
+  const subject = encodeURIComponent('Kontaktanfrage – Artivum');
+  const body = encodeURIComponent(`Name: ${name}\nE-Mail: ${email}\n\n${message}`);
+  document.getElementById('contact-status').hidden = false;
+  window.location.href = `mailto:kontakt@artivum.de?subject=${subject}&body=${body}`;
 }
 </script>
 </body>
