@@ -37,6 +37,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.8rem var(--pad);di
 .nav-menu{display:flex;gap:3rem;list-style:none}
 .nav-menu a{font-family:var(--light);font-size:.72rem;font-weight:200;letter-spacing:.22em;text-transform:uppercase;color:var(--cream);text-decoration:none;opacity:.45;transition:opacity .3s}
 .nav-menu a:hover{opacity:1}
+.nav-menu a:focus-visible,.hamburger:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.nav-menu a:focus-visible{opacity:1}
 .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px}
 .nav-menu{display:none}
 .nav-menu.is-open{
@@ -441,22 +443,41 @@ let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.cssText=`left:${mx}px;top:${my}px`});
 (function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;R.style.cssText=`left:${rx}px;top:${ry}px`;requestAnimationFrame(loop)})();
 window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),2100));
-const hb=document.getElementById('hb'),nm=document.getElementById('nm');
+const hb = document.getElementById('hb');
+const nm = document.getElementById('nm');
+const menuLinks = Array.from(nm.querySelectorAll('a'));
+const menuControls = [...menuLinks, hb];
+
 function setMenuOpen(isOpen) {
   hb.setAttribute('aria-expanded', String(isOpen));
   hb.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
   nm.classList.toggle('is-open', isOpen);
+  if (isOpen) {
+    menuLinks[0].focus();
+  } else {
+    hb.focus();
+  }
 }
+
 hb.addEventListener('click', () => {
   setMenuOpen(hb.getAttribute('aria-expanded') !== 'true');
 });
-nm.querySelectorAll('a').forEach(link => {
+menuLinks.forEach(link => {
   link.addEventListener('click', () => setMenuOpen(false));
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && hb.getAttribute('aria-expanded') === 'true') {
+  if (hb.getAttribute('aria-expanded') !== 'true') return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
     setMenuOpen(false);
-    hb.focus();
+  }
+  if (event.key === 'Tab') {
+    event.preventDefault();
+    const currentIndex = menuControls.indexOf(document.activeElement);
+    const nextIndex = event.shiftKey
+      ? (currentIndex <= 0 ? menuControls.length - 1 : currentIndex - 1)
+      : (currentIndex + 1) % menuControls.length;
+    menuControls[nextIndex].focus();
   }
 });
 const rvs=document.querySelectorAll('.rv');
